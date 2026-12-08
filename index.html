@@ -1,146 +1,382 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <title>Milad Rayka | AI for Molecular & Materials Science</title>
-    <link rel="stylesheet" href="assets/css/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Milad Rayka — machine learning and deep learning for cheminformatics, drug discovery, and materials informatics, with a focus on uncertainty quantification and predictive reliability.">
+  <title>Milad Rayka | Reliable AI for Molecular &amp; Materials Science</title>
+  <style>
+    :root {
+      --ink: #142b50;
+      --muted: #52647d;
+      --blue: #3b82c4;
+      --blue-soft: #edf6fc;
+      --green: #4b9b75;
+      --green-soft: #eff8f1;
+      --gold: #c58b32;
+      --gold-soft: #fff7e9;
+      --line: #e3eaf1;
+      --paper: #fbfcfe;
+      --white: #fff;
+      --shadow: 0 12px 34px rgba(28, 57, 91, .07);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.7;
+    }
+    a { color: inherit; }
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255,255,255,.94);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+    }
+    .nav-inner {
+      width: min(1160px, calc(100% - 48px));
+      min-height: 72px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+    .nav-logo {
+      color: var(--ink);
+      text-decoration: none;
+      font-size: .98rem;
+      font-weight: 750;
+      letter-spacing: -.025em;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: .92rem;
+      font-weight: 600;
+      transition: color .2s ease;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--blue); }
+
+    .page { width: min(1160px, calc(100% - 48px)); margin: auto; }
+    .intro {
+      padding: 64px 0 34px;
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 36px;
+    }
+    .intro-copy { max-width: 790px; }
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--blue);
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      color: var(--ink);
+      font-size: clamp(2.4rem, 5vw, 4.1rem);
+      line-height: 1.08;
+      letter-spacing: -.055em;
+    }
+    .role {
+      margin: 14px 0 12px;
+      color: #344c6b;
+      font-size: clamp(1.05rem, 2vw, 1.3rem);
+      font-weight: 600;
+    }
+    .intro-text {
+      max-width: 760px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.04rem;
+    }
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+    .social-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 13px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--white);
+      color: #315477;
+      text-decoration: none;
+      font-size: .88rem;
+      font-weight: 650;
+    }
+    .social-links a:hover { border-color: #9fc5e4; background: var(--blue-soft); }
+    .profile-photo {
+      width: 118px;
+      height: 118px;
+      flex: 0 0 118px;
+      object-fit: cover;
+      border: 4px solid white;
+      border-radius: 50%;
+      box-shadow: var(--shadow);
+    }
+
+    .research-visual { margin: 10px 0 68px; }
+    .research-visual img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid #e8eef4;
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      background: white;
+    }
+    .visual-caption {
+      margin: 12px 4px 0;
+      color: #718198;
+      font-size: .82rem;
+      text-align: center;
+    }
+
+    .section { margin: 0 0 68px; }
+    .section-heading {
+      margin: 0 0 22px;
+      color: var(--ink);
+      font-size: clamp(1.55rem, 3vw, 2rem);
+      line-height: 1.2;
+      letter-spacing: -.035em;
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(230px, .7fr);
+      gap: 38px;
+      align-items: start;
+    }
+    .about-copy p { margin: 0 0 16px; color: var(--muted); }
+    .vision-card {
+      padding: 25px;
+      border: 1px solid #cfe2f1;
+      border-radius: 16px;
+      background: linear-gradient(145deg, #f1f8fd, #fff);
+    }
+    .vision-card .eyebrow { margin-bottom: 10px; }
+    .vision-card p { margin: 0; color: #29496c; font-size: 1.05rem; font-weight: 650; line-height: 1.55; }
+
+    .research-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .research-card {
+      min-height: 100%;
+      padding: 25px 24px;
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--blue);
+      border-radius: 15px;
+      background: var(--white);
+      box-shadow: 0 8px 24px rgba(28,57,91,.04);
+    }
+    .research-card.green { border-top-color: var(--green); }
+    .research-card.gold { border-top-color: var(--gold); }
+    .research-card h3 { margin: 0 0 12px; font-size: 1.12rem; line-height: 1.35; }
+    .research-card p { margin: 0; color: var(--muted); font-size: .94rem; }
+    .research-card .topic {
+      display: inline-block;
+      margin-bottom: 13px;
+      color: var(--blue);
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+    .research-card.green .topic { color: var(--green); }
+    .research-card.gold .topic { color: var(--gold); }
+
+    .cta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 60px;
+      padding: 28px 30px;
+      border: 1px solid #dce8f2;
+      border-radius: 18px;
+      background: linear-gradient(110deg, #f1f8fd, #fff 75%);
+    }
+    .cta h2 { margin: 0 0 5px; font-size: 1.3rem; }
+    .cta p { margin: 0; color: var(--muted); }
+    .cta-links { display: flex; flex-wrap: wrap; gap: 10px; }
+    .cta-links a {
+      padding: 10px 15px;
+      border-radius: 9px;
+      background: var(--ink);
+      color: white;
+      text-decoration: none;
+      font-size: .88rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .cta-links a:hover { background: #245181; }
+    footer {
+      padding: 24px;
+      border-top: 1px solid var(--line);
+      color: #718198;
+      font-size: .82rem;
+      text-align: center;
+    }
+
+    @media (max-width: 820px) {
+      .nav-inner { align-items: flex-start; flex-direction: column; gap: 8px; padding: 15px 0; }
+      .nav-links { width: 100%; gap: 18px; overflow-x: auto; padding-bottom: 3px; }
+      .intro { padding-top: 46px; }
+      .about-grid { grid-template-columns: 1fr; gap: 20px; }
+      .research-grid { grid-template-columns: 1fr; }
+      .research-card { min-height: 0; }
+      .cta { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 560px) {
+      .page, .nav-inner { width: min(100% - 32px, 1160px); }
+      .intro { align-items: flex-start; flex-direction: column-reverse; gap: 20px; }
+      .profile-photo { width: 88px; height: 88px; flex-basis: 88px; }
+      .research-visual { margin-bottom: 48px; }
+      .research-visual img { border-radius: 12px; }
+      .section { margin-bottom: 48px; }
+      .cta { padding: 22px; }
+      .cta-links { width: 100%; }
+      .cta-links a { flex: 1 1 100%; text-align: center; }
+    }
+  </style>
 </head>
-
 <body>
+  <nav class="site-nav" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="./index.html" class="nav-logo">Reliable AI for Molecular &amp; Materials Science</a>
+      <ul class="nav-links">
+        <li><a href="./index.html" class="active" aria-current="page">Home</a></li>
+        <li><a href="./pages/publications.html">Publications</a></li>
+        <li><a href="./pages/projects.html">Projects</a></li>
+        <li><a href="./pages/cv.html">CV</a></li>
+        <li><a href="./pages/tutorials.html">Tutorials</a></li>
+      </ul>
+    </div>
+  </nav>
 
-    <nav>
-        <div class="nav-inner">
-            <a href="./index.html" class="nav-logo">AI for Molecular & Materials Science</a>
-            <ul class="nav-links">
-                <li><a href="./index.html" class="active">Home</a></li>
-                <li><a href="./pages/publications.html">Publications</a></li>
-                <li><a href="./pages/projects.html">Projects</a></li>
-                <li><a href="./pages/cv.html">CV</a></li>
-                <li><a href="./pages/tutorials.html">Tutorials</a></li>
-            </ul>
+  <main class="page">
+    <header class="intro">
+      <div class="intro-copy">
+        <p class="eyebrow">Researcher · Computational Science · Artificial Intelligence</p>
+        <h1>Milad Rayka</h1>
+        <p class="role">Postdoctoral Research Fellow | Machine Learning Researcher</p>
+        <p class="intro-text">
+          I develop and apply machine learning and deep learning methods for molecular and materials science,
+          with a particular interest in uncertainty quantification and making scientific predictions more reliable.
+        </p>
+        <div class="social-links" aria-label="Professional links">
+          <a href="https://github.com/miladrayka" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a href="https://scholar.google.com/citations?user=NxF2f0cAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar ↗</a>
+          <a href="mailto:milad.rayka@yahoo.com">Email ↗</a>
         </div>
-    </nav>
+      </div>
+      <img class="profile-photo" src="assets/images/milad.png" alt="Milad Rayka" onerror="this.style.display='none'">
+    </header>
 
-    <main class="page">
+    <section class="research-visual" aria-label="Overview of research themes">
+      <img src="assets/images/research-overview.png"
+           alt="Research overview showing machine learning and deep learning, uncertainty quantification, and applications in cheminformatics, drug discovery, and materials informatics">
+      <p class="visual-caption">Research overview: machine learning, uncertainty quantification, and scientific discovery.</p>
+    </section>
 
-        <!-- Hero Introduction Area -->
-        <section class="hero">
-            <h1 class="hero-name">Milad Rayka</h1>
-            <p class="hero-subtitle">Postdoctoral Research Fellow & ML Researcher</p>
-            <div class="hero-tags">
-                <span class="hero-tag hero-tag--blue">AI for Molecular & Materials Science</span>
-                <span class="hero-tag hero-tag--green">Thermoelectric Materials</span>
-                <span class="hero-tag hero-tag--yellow">Drug Discovery</span>
-            </div>
-        </section>
-
-        <!-- Main Content Split Layout -->
-        <div class="content-grid">
-
-            <!-- Left Column: Biography & Connections -->
-            <div>
-                <h2 class="section-heading">About Me</h2>
-                <p class="about-text">
-                    I am a Postdoctoral Research Fellow at Shahid Beheshti University. My research lives at the
-                    interface of machine learning and molecular and materials science. I develop machine learning and
-                    deep learning pipelines tailored to predict complex properties in chemical, bio, and solid-state
-                    systems. Moving forward from a strong foundation in molecular informatics, drug discovery and
-                    software development, my current work focuses on expanding into materials informatics to accelerate
-                    the discovery of high-performance thermoelectric systems.
-                </p>
-
-                <h3 class="about-links-label">Find My Work Online:</h3>
-                <div class="about-links">
-                    <a href="https://github.com/miladrayka" target="_blank" rel="noopener noreferrer">
-                        <svg height="18" width="18" viewBox="0 0 16 16" fill="#2563eb" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38
-                     0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13
-                     -.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66
-                     .07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15
-                     -.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27
-                     .68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12
-                     .51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48
-                     0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z" />
-                        </svg>
-                        GitHub
-                    </a>
-                    <span class="about-links-divider">|</span>
-                    <a href="https://scholar.google.com/citations?user=NxF2f0cAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">
-                        <svg height="18" width="18" viewBox="0 0 24 24" fill="#2563eb" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm0-24L0 9.5l4.838 3.94A8 8 0 0 1 12 10a8 8 0 0 1 7.162 3.44L24 9.5z" />
-                        </svg>
-                        Google Scholar
-                    </a>
-                    <span class="about-links-divider">|</span>
-                    <a href="mailto:milad.rayka@yahoo.com">
-                        <svg height="18" width="18" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
-                            <rect x="2" y="4" width="20" height="16" rx="2" />
-                            <path d="M2 7l10 7 10-7" />
-                        </svg>
-                        Email
-                    </a>
-                </div>
-
-                <!-- Profile/Research Image Section -->
-                <div class="profile-image-container">
-                    <img src="assets/images/milad.png" alt="Milad Rayka Profile Photo" class="grid-profile-img">
-                </div>
-            </div>
-
-            <!-- Right Column: Research Focus Highlights -->
-            <div>
-                <h2 class="section-heading">Research Focus</h2>
-
-                <!-- Focus Card 1 -->
-                <div class="card focus-card focus-card--blue">
-                    <h3 class="focus-card-title focus-card-title--blue">Thermoelectric Materials</h3>
-                    <p class="focus-card-text">
-                        Applying ML and DL models to accelerate the discovery of high-performance thermoelectric
-                        materials, focusing on key transport properties such as Seebeck coefficient, thermal
-                        conductivity, and figure of merit (<i>zT</i>). Utilizing active learning to explore high
-                        entropy material compositions and curate datasets by identifying and resolving noisy or
-                        inconsistent data points.
-                    </p>
-                </div>
-
-                <!-- Focus Card 2 -->
-                <div class="card focus-card focus-card--green">
-                    <h3 class="focus-card-title focus-card-title--green">Drug Discovery and Molecular Informatics</h3>
-                    <p class="focus-card-text">
-                        Designing ML and DL geometry-based scoring functions to predict protein-ligand binding
-                        affinity. Developing software for streamlined feature vector generation from protein-ligand
-                        complexes. Accelerating virtual screening pipelines to identify novel selective human
-                        carbonic anhydrase inhibitors. Leveraging ML and DL approaches to enhance enzyme
-                        engineering workflows.
-                    </p>
-                </div>
-
-                <!-- Focus Card 3 -->
-                <div class="card focus-card focus-card--yellow">
-                    <h3 class="focus-card-title focus-card-title--yellow">Reliability & Uncertainty Quantification</h3>
-                    <p class="focus-card-text">
-                        Integrating uncertainty quantification protocols within ML and DL models to enhance
-                        reliability, benchmark prediction confidence, and characterize uncertainty in predicted
-                        properties across molecular and materials science applications.
-                    </p>
-                </div>
-            </div>
-
+    <section class="section" id="about">
+      <h2 class="section-heading">About Me</h2>
+      <div class="about-grid">
+        <div class="about-copy">
+          <p>
+            I am a Postdoctoral Research Fellow at Shahid Beheshti University, working at the intersection of
+            machine learning, deep learning, and computational science.
+          </p>
+          <p>
+            My research focuses on developing and applying data-driven approaches to challenging problems in
+            cheminformatics, molecular science, materials informatics, and drug discovery. I am interested in
+            translating complex scientific data into predictive models that can support and accelerate discovery.
+          </p>
+          <p>
+            A central theme of my work is uncertainty quantification and predictive reliability. Beyond evaluating
+            predictive performance, I aim to understand how confident we can be in model predictions, characterize
+            sources of uncertainty, and identify situations in which predictions may be unreliable.
+          </p>
+          <p>
+            My broader research direction is to advance reliable, uncertainty-aware AI methods for molecular and
+            materials discovery, connecting methodological developments in machine learning with practical
+            scientific applications.
+          </p>
         </div>
+        <aside class="vision-card">
+          <p class="eyebrow">Research vision</p>
+          <p>Not only making predictions, but understanding their uncertainty and knowing when they can be trusted.</p>
+        </aside>
+      </div>
+    </section>
 
-        <!-- Call to Action Footer Quick-links -->
-        <div class="card cta-section">
-            <p class="cta-label">Explore codes and other updates:</p>
-            <div class="cta-links">
-                <a href="./pages/publications.html" class="cta-btn">Read Publications</a>
-                <a href="./pages/projects.html" class="cta-btn">Explore Projects</a>
-                <a href="./pages/cv.html" class="cta-btn">View Academic CV</a>
-            </div>
-        </div>
+    <section class="section" id="research">
+      <h2 class="section-heading">Research Interests</h2>
+      <div class="research-grid">
+        <article class="research-card">
+          <span class="topic">Methodology</span>
+          <h3>Reliable ML &amp; Uncertainty Quantification</h3>
+          <p>
+            Developing and evaluating ML and DL models with uncertainty estimation, predictive confidence
+            assessment, and approaches to identify unreliable predictions and improve model robustness.
+          </p>
+        </article>
+        <article class="research-card green">
+          <span class="topic">Molecular science</span>
+          <h3>Cheminformatics &amp; Drug Discovery</h3>
+          <p>
+            Applying machine learning to molecular representation and property prediction, protein–ligand
+            interactions, binding-affinity estimation, and structure-based drug discovery.
+          </p>
+        </article>
+        <article class="research-card gold">
+          <span class="topic">Materials science</span>
+          <h3>Materials Informatics &amp; Discovery</h3>
+          <p>
+            Using data-driven methods for materials property prediction and discovery, including thermoelectric
+            materials, transport properties, high-entropy compositions, active learning, and dataset curation.
+          </p>
+        </article>
+      </div>
+    </section>
 
-    </main>
+    <section class="cta" aria-label="Explore academic work">
+      <div>
+        <h2>Explore my research and academic work</h2>
+        <p>Publications, research projects, academic experience, and tutorials.</p>
+      </div>
+      <div class="cta-links">
+        <a href="./pages/publications.html">Publications</a>
+        <a href="./pages/projects.html">Projects</a>
+        <a href="./pages/cv.html">Academic CV</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>© Milad Rayka · Reliable AI for Molecular &amp; Materials Science</footer>
 </body>
-
 </html>
